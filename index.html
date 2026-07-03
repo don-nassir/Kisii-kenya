@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Mnig · Boda Boda Rider</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f7f3e9 0%, #e8dfd1 100%);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      max-width: 1100px;
+      width: 100%;
+      background: #fffaf2;
+      border-radius: 3.5rem 3.5rem 3rem 3rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15), 0 10px 25px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 215, 175, 0.3);
+    }
+
+    /* header / hero area */
+    .hero {
+      background: #2b1e10;
+      background-image: radial-gradient(circle at 10% 20%, #4d3420, #1f150b);
+      padding: 2.2rem 2.8rem 1.8rem 2.8rem;
+      color: #f5e7d9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid #d4a373;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .avatar {
+      background: #b78c5f;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      color: #2b1e10;
+      background: #e6c9a8;
+      box-shadow: 0 6px 0 #5a3f2b;
+      transition: 0.2s;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #f7ede1;
+      text-shadow: 0 3px 0 #3f2c1b;
+    }
+
+    .hero h1 span {
+      background: #d4a373;
+      padding: 0.1rem 0.8rem;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1f150b;
+      margin-left: 0.5rem;
+      display: inline-block;
+      vertical-align: middle;
+      text-shadow: none;
+      box-shadow: inset 0 -2px 0 #8b6d4b;
+    }
+
+    .hero-tagline {
+      background: rgba(212, 163, 115, 0.2);
+      backdrop-filter: blur(2px);
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      border: 1px solid #d4a373;
+      font-weight: 500;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #efe4d6;
+    }
+
+    .hero-tagline i {
+      color: #f3c78e;
+    }
+
+    /* main content grid */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 0;
+      background: #fcf6ed;
+    }
+
+    /* left panel: bio & details */
+    .bio-panel {
+      padding: 2.5rem 2.2rem;
+      background: #fdf9f2;
+      border-right: 2px dashed #ddcdb5;
+    }
+
+    .bio-panel h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #2f1f11;
+      border-left: 8px solid #d4a373;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+      letter-spacing: -0.3px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      background: #f3ebe0;
+      padding: 0.8rem 1.4rem;
+      border-radius: 60px;
+      transition: 0.2s;
+      border: 1px solid #e7d7c4;
+    }
+
+    .info-item i {
+      width: 2rem;
+      font-size: 1.5rem;
+      color: #7a5d41;
+      text-align: center;
+    }
+
+    .info-item .label {
+      font-weight: 600;
+      color: #4d3420;
+      min-width: 80px;
+    }
+
+    .info-item .value {
+      color: #1f150b;
+      font-weight: 500;
+    }
+
+    .info-item .value strong {
+      color: #7a4f2b;
+      font-weight: 700;
+    }
+
+    .boda-badge {
+      background: #2b1e10;
+      color: #f3dec6;
+      padding: 0.3rem 1.3rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-block;
+      letter-spacing: 0.3px;
+      border: 1px solid #b78c5f;
+    }
+
+    .quote-block {
+      margin-top: 2.8rem;
+      background: #e7d7c4;
+      padding: 1.8rem 1.5rem;
+      border-radius: 30px 30px 30px 8px;
+      border-left: 6px solid #b78c5f;
+      color: #2b1e10;
+    }
+
+    .quote-block i {
+      color: #8b6d4b;
+      font-size: 1.2rem;
+      margin-right: 0.5rem;
+    }
+
+    .quote-block p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* right panel: story & vibe */
+    .story-panel {
+      padding: 2.5rem 2.2rem;
+      background: #fcf6ed;
+    }
+
+    .story-panel h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #2f1f11;
+      border-left: 8px solid #b78c5f;
+      padding-left: 1rem;
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.3px;
+    }
+
+    .story-text {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #2b1e10;
+      background: #f3ebe0;
+      padding: 1.5rem 1.8rem;
+      border-radius: 28px;
+      margin-bottom: 2rem;
+      border: 1px solid #e3d0bb;
+    }
+
+    .story-text i {
+      color: #8b6d4b;
+      margin-right: 0.3rem;
+    }
+
+    .story-text strong {
+      color: #6f4a28;
+    }
+
+    .ride-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      justify-content: space-between;
+    }
+
+    .stat-card {
+      background: #efe4d6;
+      border-radius: 60px;
+      padding: 0.9rem 1.8rem;
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border: 1px solid #d4b595;
+      box-shadow: inset 0 -2px 0 #c2a07e;
+      font-weight: 500;
+    }
+
+    .stat-card i {
+      font-size: 1.6rem;
+      color: #5f3f28;
+    }
+
+    .stat-card span {
+      color: #1f150b;
+    }
+
+    .stat-card .num {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #3f2c1b;
+      margin-right: 0.2rem;
+    }
+
+    .location-tag {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #2b1e10;
+      color: #efe4d6;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      width: fit-content;
+      border: 1px solid #b78c5f;
+    }
+
+    .location-tag i {
+      color: #d4a373;
+    }
+
+    /* footer */
+    .footer-note {
+      background: #e7d7c4;
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: #2b1e10;
+      border-top: 2px solid #d4b595;
+      gap: 0.5rem;
+    }
+
+    .footer-note i {
+      margin: 0 0.3rem;
+      color: #6f4a28;
+    }
+
+    .footer-note .social i {
+      font-size: 1.2rem;
+      margin: 0 0.4rem;
+      color: #4d3420;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .footer-note .social i:hover {
+      color: #8b5f3a;
+      transform: scale(1.1);
+    }
+
+    /* contact button & number */
+    .contact-phone {
+      background: #2b1e10;
+      color: #f7ede1;
+      padding: 0.3rem 1.2rem 0.3rem 1.5rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid #d4a373;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+
+    .contact-phone i {
+      color: #f3c78e;
+      font-size: 1rem;
+    }
+
+    .contact-phone:hover {
+      background: #3f2c1b;
+      transform: scale(1.02);
+      border-color: #e6c9a8;
+    }
+
+    .footer-note .social .contact-phone {
+      background: #2b1e10;
+      padding: 0.3rem 1.2rem 0.3rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 800px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bio-panel {
+        border-right: none;
+        border-bottom: 2px dashed #ddcdb5;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+        padding: 1.8rem;
+      }
+
+      .hero-left {
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-tagline {
+        align-self: flex-start;
+      }
+
+      .ride-stats {
+        flex-direction: column;
+      }
+
+      .stat-card {
+        width: 100%;
+      }
+
+      .footer-note {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem 1.5rem;
+      }
+
+      .footer-note .social {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        border-radius: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+        flex-wrap: wrap;
+      }
+
+      .hero h1 span {
+        font-size: 0.9rem;
+        margin-left: 0;
+        display: inline-block;
+        margin-top: 0.2rem;
+      }
+
+      .info-item {
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .info-item .label {
+        min-width: 60px;
+      }
+
+      .quote-block p {
+        font-size: 1rem;
+      }
+
+      .contact-phone {
+        font-size: 0.8rem;
+        padding: 0.2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- header -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="avatar">
+          <i class="fas fa-motorcycle"></i>
+        </div>
+        <h1>
+          Big Mnig
+          <span>19</span>
+        </h1>
+      </div>
+      <div class="hero-tagline">
+        <i class="fas fa-route"></i> 
+        Boda Boda · Rioma, Kisii
+      </div>
+    </div>
+
+    <!-- main profile grid -->
+    <div class="profile-grid">
+      <!-- left: bio + details -->
+      <div class="bio-panel">
+        <h2><i class="fas fa-user-circle" style="margin-right: 10px; color: #7a5d41;"></i> Mnig in short</h2>
+
+        <div class="info-item">
+          <i class="fas fa-map-pin"></i>
+          <span class="label">Origin</span>
+          <span class="value"><strong>Kisii</strong> · Rioma, Kenya</span>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-calendar-alt"></i>
+          <span class="label">Age</span>
+          <span class="value"><strong>19</strong> years · born 2006</span>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-briefcase"></i>
+          <span class="label">Occupation</span>
+          <span class="value"><span class="boda-badge"><i class="fas fa-motorcycle" style="margin-right: 6px;"></i> Boda Boda Rider</span></span>
+        </div>
+
+        <div class="info-item">
+          <i class="fas fa-heart" style="color: #b86b4b;"></i>
+          <span class="label">Vibe</span>
+          <span class="value">🏍️ road · 🎵 reggae · ☕ chai</span>
+        </div>
+
+        <div class="quote-block">
+          <i class="fas fa-quote-left"></i>
+          <p>“Every passenger has a story. I carry them, but they carry me too — through the hills of Kisii, rain or shine.”</p>
+          <div style="margin-top: 0.8rem; text-align: right; font-weight: 600; color: #4d3420;">— Big Mnig</div>
+        </div>
+      </div>
+
+      <!-- right: story & stats -->
+      <div class="story-panel">
+        <h2><i class="fas fa-road" style="margin-right: 10px; color: #7a5d41;"></i> The road so far</h2>
+        <div class="story-text">
+          <i class="fas fa-motorcycle"></i> 
+          <strong>Big Mnig</strong> is a 19-year-old boda boda rider from the rolling hills of <strong>Rioma, Kisii</strong>. 
+          He started riding at 17, helping his uncle deliver goods. Now he runs his own small bike, 
+          weaving through the red dusty roads, carrying everyone from market women to school kids. 
+          <br><br>
+          <i class="fas fa-smile"></i> 
+          Known for his bright smile and his red helmet, Mnig is a familiar face in Rioma. 
+          He saves up to buy a second bike and dreams of opening a small garage.
+        </div>
+
+        <!-- ride stats -->
+        <div class="ride-stats">
+          <div class="stat-card">
+            <i class="fas fa-route"></i>
+            <span><span class="num">200+</span> trips/month</span>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <span><span class="num">400+</span> passengers</span>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-clock"></i>
+            <span><span class="num">6am</span> – <span class="num">8pm</span> daily</span>
+          </div>
+        </div>
+
+        <!-- location badge -->
+        <div class="location-tag">
+          <i class="fas fa-location-dot"></i> 
+          Rioma, Kisii County · Kenya
+          <span style="margin-left: 0.5rem; background: #d4a373; padding: 0.2rem 0.8rem; border-radius: 30px; color: #1f150b; font-weight: 600; font-size: 0.8rem;">🇰🇪</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer with contact number -->
+    <div class="footer-note">
+      <div>
+        <i class="fas fa-motorcycle"></i> Big Mnig · Boda boda life · Kisii
+      </div>
+      <div class="social">
+        <i class="fab fa-tiktok"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-whatsapp"></i>
+        <!-- contact phone number displayed as a button and text -->
+        <a href="tel:0738131711" class="contact-phone">
+          <i class="fas fa-phone-alt"></i> 0738 131 711
+        </a>
+        <span style="margin-left: 0.2rem; font-weight: 400; color: #3f2c1b; font-size: 0.8rem;">· Business</span>
+      </div>
+      <div>
+        <i class="fas fa-copyright"></i> 2026 · Rioma
+      </div>
+    </div>
+  </div>
+</body>
+</html>
